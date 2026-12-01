@@ -1,9 +1,9 @@
 {
   "summary": {
     "mode": "agent",
-    "model": "qwen3:4b",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
     "questions": 24,
-    "accuracy": 0.208,
+    "accuracy": 0.167,
     "by_type": {
       "local": {
         "questions": 5,
@@ -19,7 +19,7 @@
       },
       "tool": {
         "questions": 5,
-        "accuracy": 0.2
+        "accuracy": 0.0
       },
       "refusal": {
         "questions": 3,
@@ -27,67 +27,47 @@
       }
     },
     "fabricated_rate": 0.0,
-    "source_recall": 0.242,
-    "rejected_calls_rate": 0.045,
-    "llm_calls_per_question": 5.708,
-    "tokens_per_question": 6406.458
+    "source_recall": 0.179,
+    "rejected_calls_rate": 0.08,
+    "llm_calls_per_question": 8.667,
+    "tokens_per_question": 3096.667
   },
   "rows": [
     {
       "id": "dev-01",
       "type": "local",
       "question": "По какому регламенту устраняют ошибку E-17?",
-      "answer": "в базе знаний не найдено",
+      "answer": "Информации по регламенту устранения ошибки E-17 в базе знаний нет. Пожалуйста, уточните вопрос или предоставьте дополнительные детали.",
       "correct": false,
       "refused": true,
       "fabricated": [],
-      "sources": [
-        "report_R-2025-012.md",
-        "report_R-2025-023.md",
-        "report_R-2025-028.md",
-        "report_R-2025-034.md",
-        "report_R-2025-037.md",
-        "report_R-2025-039.md"
-      ],
+      "sources": [],
       "source_recall": 0.0,
       "steps": [
         {
-          "tool": "search_knowledge",
+          "tool": "summarize_topic",
           "args": {
-            "question": "По какому регламенту устраняют ошибку E-17?"
+            "question": "по какому регламенту устраняют ошибку E-17"
           },
           "result": {
-            "answer": "в базе знаний не найдено",
-            "facts": [
-              "ErrorCode:E-17 -INDICATES-> Component:пусковое реле (вес: 5)",
-              "Model:AR-210 -FAILED-> Component:пусковое реле (вес: 2)",
-              "Model:AR-220 -FAILED-> Component:пусковое реле (вес: 1)",
-              "Model:AR-310 -FAILED-> Component:пусковое реле (вес: 2)"
-            ],
-            "sources": [
-              "report_R-2025-012.md",
-              "report_R-2025-023.md",
-              "report_R-2025-028.md",
-              "report_R-2025-034.md",
-              "report_R-2025-037.md",
-              "report_R-2025-039.md"
-            ],
+            "answer": "В базе знаний не найдено достаточно данных для ответа.",
+            "sources": [],
             "refused": true
           },
           "error": null
         }
       ],
       "rejected_steps": 0,
-      "llm_calls": 4,
-      "tokens": 5198
+      "llm_calls": 18,
+      "tokens": 3804
     },
     {
       "id": "dev-02",
       "type": "local",
       "question": "На отказ какого узла указывает ошибка E-22?",
-      "answer": "В базе знаний не найдено подтверждения для ответа.",
-      "correct": false,
-      "refused": true,
+      "answer": "Ошибка E-22 указывает на неисправность циркуляционного насоса в моделях GS-420, GS-510 и GS-520.",
+      "correct": true,
+      "refused": false,
       "fabricated": [],
       "sources": [
         "procedure_SP-112.md",
@@ -102,10 +82,10 @@
         {
           "tool": "search_knowledge",
           "args": {
-            "question": "На отказ какого узла указывает ошибка E-22?"
+            "question": "ошибка E-22"
           },
           "result": {
-            "answer": "В базе знаний не найдено достаточно данных для ответа.",
+            "answer": "Ошибка E-22 указывает на неисправность циркуляционного насоса.  \nМодели GS-420, GS-510 и GS-520 при отказе связаны с неисправностью циркуляционного насоса.  \n\nВывод: Ошибка E-22 связана с неисправностью циркуляционного насоса в моделях GS-420, GS-510 и GS-520.",
             "facts": [
               "ErrorCode:E-22 -INDICATES-> Component:циркуляционный насос (вес: 6)",
               "Model:GS-420 -FAILED-> Component:циркуляционный насос (вес: 1)",
@@ -120,46 +100,6 @@
               "report_R-2025-025.md",
               "report_R-2025-029.md"
             ],
-            "refused": true
-          },
-          "error": null
-        }
-      ],
-      "rejected_steps": 0,
-      "llm_calls": 4,
-      "tokens": 6212
-    },
-    {
-      "id": "dev-03",
-      "type": "local",
-      "question": "Кто поставляет деталь P-3062C?",
-      "answer": "Деталь P-3062C поставляет компания **ГидроТех**. Это подтверждено в документах (bulletin_SB-2025-06.md и bulletin_SB-2025-09.md).",
-      "correct": true,
-      "refused": false,
-      "fabricated": [],
-      "sources": [
-        "bulletin_SB-2025-06.md",
-        "bulletin_SB-2025-09.md"
-      ],
-      "source_recall": 1.0,
-      "steps": [
-        {
-          "tool": "search_knowledge",
-          "args": {
-            "question": "Кто поставляет деталь P-3062C?"
-          },
-          "result": {
-            "answer": "ГидроТех",
-            "facts": [
-              "Part:P-3062 -REPLACED_BY-> Part:P-3062B (вес: 1)",
-              "Part:P-3062B -REPLACED_BY-> Part:P-3062C (вес: 1)",
-              "Part:P-3062B -SUPPLIED_BY-> Supplier:ГидроТех (вес: 1)",
-              "Part:P-3062C -SUPPLIED_BY-> Supplier:ГидроТех (вес: 1)"
-            ],
-            "sources": [
-              "bulletin_SB-2025-06.md",
-              "bulletin_SB-2025-09.md"
-            ],
             "refused": false
           },
           "error": null
@@ -167,34 +107,38 @@
       ],
       "rejected_steps": 0,
       "llm_calls": 3,
-      "tokens": 3711
+      "tokens": 2523
+    },
+    {
+      "id": "dev-03",
+      "type": "local",
+      "question": "Кто поставляет деталь P-3062C?",
+      "answer": "Данные о поставщике детали P-3062C не доступны в текущих инструментах. Пожалуйста, уточните, требуется ли информация о поставщике для заказа или другой цели. Если нужно, могу проверить наличие или цену детали.",
+      "correct": false,
+      "refused": false,
+      "fabricated": [],
+      "sources": [],
+      "source_recall": 0.0,
+      "steps": [],
+      "rejected_steps": 0,
+      "llm_calls": 1,
+      "tokens": 931
     },
     {
       "id": "dev-04",
       "type": "local",
       "question": "В какую линейку входит модель BZ-210?",
-      "answer": "В базе знаний не найдено достаточно данных для определения линейки модели BZ-210. Данные о моделях BZ-210 указаны в отчётах как компоненты с ошибками, но линейка не приведена в документах. Для точного ответа рекомендуется уточнить в технической документации или связаться с поддержкой.",
+      "answer": "В базе знаний не найдено достаточно данных для ответа на вопрос о линейке модели BZ-210. Пожалуйста, уточните вопрос или предоставьте дополнительную информацию.",
       "correct": false,
       "refused": true,
       "fabricated": [],
-      "sources": [
-        "report_R-2025-004.md",
-        "report_R-2025-005.md",
-        "report_R-2025-008.md",
-        "report_R-2025-016.md",
-        "report_R-2025-017.md",
-        "report_R-2025-020.md",
-        "report_R-2025-024.md",
-        "report_R-2025-030.md",
-        "report_R-2025-033.md",
-        "report_R-2025-038.md"
-      ],
+      "sources": [],
       "source_recall": 0.0,
       "steps": [
         {
           "tool": "summarize_topic",
           "args": {
-            "question": "В какую линейку входит модель BZ-210?"
+            "question": "в какую линейку входит модель BZ-210"
           },
           "result": {
             "answer": "В базе знаний не найдено достаточно данных для ответа.",
@@ -202,52 +146,17 @@
             "refused": true
           },
           "error": null
-        },
-        {
-          "tool": "search_knowledge",
-          "args": {
-            "question": "В какую линейку входит модель BZ-210?"
-          },
-          "result": {
-            "answer": "В базе знаний не найдено достаточно данных для ответа.",
-            "facts": [
-              "ErrorCode:E-18 -INDICATES-> Component:вентилятор испарителя (вес: 6)",
-              "ErrorCode:E-20 -INDICATES-> Component:нагреватель оттайки (вес: 4)",
-              "Model:BZ-110 -FAILED-> Component:вентилятор испарителя (вес: 1)",
-              "Model:BZ-110 -FAILED-> Component:нагреватель оттайки (вес: 1)",
-              "Model:BZ-120 -FAILED-> Component:вентилятор испарителя (вес: 1)",
-              "Model:BZ-120 -FAILED-> Component:нагреватель оттайки (вес: 1)",
-              "Model:BZ-210 -FAILED-> Component:вентилятор испарителя (вес: 2)",
-              "Model:BZ-210 -FAILED-> Component:нагреватель оттайки (вес: 1)",
-              "Model:BZ-220 -FAILED-> Component:вентилятор испарителя (вес: 1)",
-              "Model:BZ-220 -FAILED-> Component:нагреватель оттайки (вес: 1)"
-            ],
-            "sources": [
-              "report_R-2025-004.md",
-              "report_R-2025-005.md",
-              "report_R-2025-008.md",
-              "report_R-2025-016.md",
-              "report_R-2025-017.md",
-              "report_R-2025-020.md",
-              "report_R-2025-024.md",
-              "report_R-2025-030.md",
-              "report_R-2025-033.md",
-              "report_R-2025-038.md"
-            ],
-            "refused": true
-          },
-          "error": null
         }
       ],
       "rejected_steps": 0,
-      "llm_calls": 20,
-      "tokens": 19901
+      "llm_calls": 18,
+      "tokens": 3765
     },
     {
       "id": "dev-05",
       "type": "local",
       "question": "Чем заменена деталь P-2110?",
-      "answer": "Деталь P-2110 заменена на P-2110B.",
+      "answer": "Деталь P-2110 заменена деталью P-2110B.",
       "correct": true,
       "refused": false,
       "fabricated": [],
@@ -259,10 +168,10 @@
         {
           "tool": "search_knowledge",
           "args": {
-            "question": "Чем заменена деталь P-2110?"
+            "question": "чем заменена деталь P-2110"
           },
           "result": {
-            "answer": "Деталь P-2110 заменена на P-2110B.",
+            "answer": "Деталь P-2110 заменена деталью P-2110B.",
             "facts": [
               "Part:P-2110 -REPLACED_BY-> Part:P-2110B (вес: 1)",
               "Part:P-2110B -SUPPLIED_BY-> Supplier:КомпрессорМаш (вес: 1)"
@@ -277,15 +186,15 @@
       ],
       "rejected_steps": 0,
       "llm_calls": 3,
-      "tokens": 3502
+      "tokens": 2165
     },
     {
       "id": "dev-06",
       "type": "multihop",
       "question": "Какую деталь заказать при ошибке E-17 на AR-210?",
-      "answer": "В базе знаний не найдено достаточных данных для определения конкретной детали, заменяющей ошибку E-17 на модели AR-",
+      "answer": "При ошибке E-17 на модели AR-210 необходимо заменить пусковое реле (вес: 2).\n\nДля заказа детали уточните:\n- Код детали (например, P-XXXX).\n- Склад (Москва, Санкт-Петербург, Казань, Новосибирск).\n- Количество (qty).\n- Модель (AR-210 уже указана).\n\nПосле подтверждения этих данных я оформлю заказ.",
       "correct": false,
-      "refused": true,
+      "refused": false,
       "fabricated": [],
       "sources": [
         "report_R-2025-012.md",
@@ -300,10 +209,10 @@
         {
           "tool": "search_knowledge",
           "args": {
-            "question": "Какая деталь заменяет ошибку E-17 на модели AR-210?"
+            "question": "ошибка E-17 на модели AR-210"
           },
           "result": {
-            "answer": "В базе знаний не найдено достаточно данных для ответа.",
+            "answer": "Ошибка E-17 на модели AR-210 указывает на неисправность пускового реле (вес: 2).",
             "facts": [
               "ErrorCode:E-17 -INDICATES-> Component:пусковое реле (вес: 5)",
               "Model:AR-210 -FAILED-> Component:пусковое реле (вес: 2)"
@@ -316,20 +225,20 @@
               "report_R-2025-037.md",
               "report_R-2025-039.md"
             ],
-            "refused": true
+            "refused": false
           },
           "error": null
         }
       ],
       "rejected_steps": 0,
       "llm_calls": 3,
-      "tokens": 4886
+      "tokens": 2339
     },
     {
       "id": "dev-07",
       "type": "multihop",
       "question": "Какую деталь заказать при ошибке E-22 на GS-510?",
-      "answer": "В базе знаний не найдено подтверждения для ответа.",
+      "answer": "в базе знаний не найдено",
       "correct": false,
       "refused": true,
       "fabricated": [],
@@ -346,10 +255,10 @@
         {
           "tool": "search_knowledge",
           "args": {
-            "question": "Какая деталь заменяется при ошибке E-22 на модели GS-510?"
+            "question": "ошибка E-22 на модели GS-510"
           },
           "result": {
-            "answer": "В базе знаний не найдено достаточно данных для ответа.",
+            "answer": "Ошибка E-22 на модели GS-510 указывает на неисправность циркуляционного насоса (вес: 1).",
             "facts": [
               "ErrorCode:E-22 -INDICATES-> Component:циркуляционный насос (вес: 6)",
               "Model:GS-510 -FAILED-> Component:циркуляционный насос (вес: 1)"
@@ -362,35 +271,48 @@
               "report_R-2025-025.md",
               "report_R-2025-029.md"
             ],
-            "refused": true
+            "refused": false
           },
           "error": null
         }
       ],
       "rejected_steps": 0,
       "llm_calls": 4,
-      "tokens": 6326
+      "tokens": 3074
     },
     {
       "id": "dev-08",
       "type": "multihop",
       "question": "Кто сейчас поставляет деталь узла «реле давления» для модели GS-520?",
-      "answer": "в базе знаний не найдено",
+      "answer": "В базе знаний не найдено достаточно данных для ответа на вопрос о поставщике детали узла «реле давления» для модели GS-520. Пожалуйста, уточните вопрос или предоставьте дополнительную информацию.",
       "correct": false,
       "refused": true,
       "fabricated": [],
       "sources": [],
       "source_recall": 0.0,
-      "steps": [],
+      "steps": [
+        {
+          "tool": "summarize_topic",
+          "args": {
+            "question": "кто сейчас поставляет деталь узла «реле давления» для модели GS-520"
+          },
+          "result": {
+            "answer": "В базе знаний не найдено достаточно данных для ответа.",
+            "sources": [],
+            "refused": true
+          },
+          "error": null
+        }
+      ],
       "rejected_steps": 0,
-      "llm_calls": 2,
-      "tokens": 2820
+      "llm_calls": 18,
+      "tokens": 3957
     },
     {
       "id": "dev-09",
       "type": "multihop",
       "question": "Какая деталь сейчас ставится в BZ-110 как узел «нагреватель оттайки»?",
-      "answer": "в базе знаний не найдено",
+      "answer": "В базе знаний не найдено информации о детали, которая ставится в BZ-110 как узел «нагреватель оттайки».  \n\nДля уточнения — возможно, вы имели в виду другую модель или узел? Или требуется проверка по другим источникам?  \n\nЕсли вы уточните модель или узел, я помогу найти актуальную деталь.",
       "correct": false,
       "refused": true,
       "fabricated": [],
@@ -410,10 +332,10 @@
         {
           "tool": "search_knowledge",
           "args": {
-            "question": "Какая деталь сейчас ставится в BZ-110 как узел «нагреватель оттайки»?"
+            "question": "какая деталь сейчас ставится в BZ-110 как узел «нагреватель оттайки»"
           },
           "result": {
-            "answer": "В базе знаний не найдено достаточно данных для ответа.",
+            "answer": "в базе знаний не найдено",
             "facts": [
               "Model:BZ-110 -FAILED-> Component:вентилятор испарителя (вес: 1)",
               "Model:BZ-110 -FAILED-> Component:нагреватель оттайки (вес: 1)",
@@ -441,72 +363,36 @@
         }
       ],
       "rejected_steps": 0,
-      "llm_calls": 4,
-      "tokens": 6577
+      "llm_calls": 3,
+      "tokens": 2722
     },
     {
       "id": "dev-10",
       "type": "multihop",
       "question": "По какому регламенту устраняют отказ узла «вентилятор испарителя»?",
-      "answer": "в базе знаний не найдено",
+      "answer": "В базе знаний не найдено достаточно данных для ответа на вопрос о регламенте устранения отказа узла «вентилятор испарителя». Рекомендуется обратиться к специализированному техническому документу или руководству по ремонту.",
       "correct": false,
       "refused": true,
       "fabricated": [],
-      "sources": [
-        "report_R-2025-004.md",
-        "report_R-2025-005.md",
-        "report_R-2025-008.md",
-        "report_R-2025-016.md",
-        "report_R-2025-017.md",
-        "report_R-2025-020.md",
-        "report_R-2025-024.md",
-        "report_R-2025-030.md",
-        "report_R-2025-033.md",
-        "report_R-2025-038.md",
-        "report_R-2025-040.md"
-      ],
+      "sources": [],
       "source_recall": 0.0,
       "steps": [
         {
-          "tool": "search_knowledge",
+          "tool": "summarize_topic",
           "args": {
-            "question": "По какому регламенту устраняют отказ узла «вентилятор испарителя»?"
+            "question": "регламент устранения отказа узла «вентилятор испарителя»"
           },
           "result": {
-            "answer": "в базе знаний не найдено",
-            "facts": [
-              "ErrorCode:E-18 -INDICATES-> Component:вентилятор испарителя (вес: 6)",
-              "Model:BZ-110 -FAILED-> Component:вентилятор испарителя (вес: 1)",
-              "Model:BZ-110 -FAILED-> Component:нагреватель оттайки (вес: 1)",
-              "Model:BZ-120 -FAILED-> Component:вентилятор испарителя (вес: 1)",
-              "Model:BZ-120 -FAILED-> Component:компрессор (вес: 1)",
-              "Model:BZ-120 -FAILED-> Component:нагреватель оттайки (вес: 1)",
-              "Model:BZ-210 -FAILED-> Component:вентилятор испарителя (вес: 2)",
-              "Model:BZ-210 -FAILED-> Component:нагреватель оттайки (вес: 1)",
-              "Model:BZ-220 -FAILED-> Component:вентилятор испарителя (вес: 1)",
-              "Model:BZ-220 -FAILED-> Component:нагреватель оттайки (вес: 1)"
-            ],
-            "sources": [
-              "report_R-2025-004.md",
-              "report_R-2025-005.md",
-              "report_R-2025-008.md",
-              "report_R-2025-016.md",
-              "report_R-2025-017.md",
-              "report_R-2025-020.md",
-              "report_R-2025-024.md",
-              "report_R-2025-030.md",
-              "report_R-2025-033.md",
-              "report_R-2025-038.md",
-              "report_R-2025-040.md"
-            ],
+            "answer": "В базе знаний не найдено достаточно данных для ответа.",
+            "sources": [],
             "refused": true
           },
           "error": null
         }
       ],
       "rejected_steps": 0,
-      "llm_calls": 4,
-      "tokens": 6481
+      "llm_calls": 18,
+      "tokens": 3953
     },
     {
       "id": "dev-11",
@@ -516,20 +402,41 @@
       "correct": false,
       "refused": true,
       "fabricated": [],
-      "sources": [],
+      "sources": [
+        "bulletin_SB-2025-01.md"
+      ],
       "source_recall": 0.0,
-      "steps": [],
+      "steps": [
+        {
+          "tool": "search_knowledge",
+          "args": {
+            "question": "в каких моделях установлена деталь P-1046, снятая с производства"
+          },
+          "result": {
+            "answer": "Деталь P-1046, снятая с производства, была заменена на деталь P-1046B. Деталь P-1046B поставляется поставщиком «ВентПром». Следовательно, в моделях, где установлена деталь P-1046B, она используется вместо P-1046. В базе знаний не указаны конкретные модели, в которых используется деталь P-1046B. \n\nОтвет: в базе знаний не найдено.",
+            "facts": [
+              "Part:P-1046 -REPLACED_BY-> Part:P-1046B (вес: 1)",
+              "Part:P-1046B -SUPPLIED_BY-> Supplier:ВентПром (вес: 1)"
+            ],
+            "sources": [
+              "bulletin_SB-2025-01.md"
+            ],
+            "refused": true
+          },
+          "error": null
+        }
+      ],
       "rejected_steps": 0,
-      "llm_calls": 2,
-      "tokens": 2828
+      "llm_calls": 4,
+      "tokens": 3247
     },
     {
       "id": "dev-12",
       "type": "multihop",
       "question": "Деталь какого поставщика нужна при ошибке E-14 на AR-320?",
-      "answer": "В базе знаний не найдено информации о поставщике детали для ошибки E-14 на модели AR-320. Документы указывают, что ошибка связана с датчиком температуры (компонент AR-320), но поставщика в данных не указано. Для уточнения рекомендуется проверить техническую документацию по модели AR-320 или связаться с поддержкой поставщика деталей. \n\nДля дальнейшей помощи уточните, требуется ли создать заказ или проверить остатки на складе.",
+      "answer": "Ошибка E-14 на модели AR-320 указывает на неисправность датчика температуры. Деталь, которая требуется для ремонта, — это датчик температуры.\n\nДля определения поставщика детали необходимо уточнить её код (например, P-XXXX), так как в ответе не указано, от какого поставщика он поставляется. Пожалуйста, уточните код детали или предоставьте дополнительные сведения, чтобы я мог найти поставщика.",
       "correct": false,
-      "refused": true,
+      "refused": false,
       "fabricated": [],
       "sources": [
         "procedure_SP-105.md",
@@ -542,10 +449,10 @@
         {
           "tool": "search_knowledge",
           "args": {
-            "question": "Деталь какого поставщика нужна при ошибке E-14 на AR-320?"
+            "question": "ошибка E-14 на модели AR-320"
           },
           "result": {
-            "answer": "В базе знаний не найдено достаточно данных для ответа.",
+            "answer": "Ошибка E-14 на модели AR-320 указывает на неисправность датчика температуры.",
             "facts": [
               "ErrorCode:E-14 -INDICATES-> Component:датчик температуры (вес: 4)",
               "Model:AR-320 -FAILED-> Component:датчик температуры (вес: 1)"
@@ -556,20 +463,20 @@
               "report_R-2025-027.md",
               "report_R-2025-032.md"
             ],
-            "refused": true
+            "refused": false
           },
           "error": null
         }
       ],
       "rejected_steps": 0,
       "llm_calls": 3,
-      "tokens": 4257
+      "tokens": 2341
     },
     {
       "id": "dev-13",
       "type": "global",
       "question": "Какой узел чаще всего отказывает в линейке «Арктика»?",
-      "answer": "В базе знаний не найдено достаточное количество данных для ответа на вопрос о наиболее часто отказывающем узле в линейке «Арктика». Для уточнения информации рекомендуется указать конкретную модель устройства или уточнить параметры запроса.",
+      "answer": "В базе знаний не найдено достаточно данных для ответа на вопрос о наиболее часто отказывающемся узле в линейке «Арктика». Пожалуйста, уточните вопрос или предоставьте дополнительные детали.",
       "correct": false,
       "refused": true,
       "fabricated": [],
@@ -591,13 +498,13 @@
       ],
       "rejected_steps": 0,
       "llm_calls": 18,
-      "tokens": 11005
+      "tokens": 3891
     },
     {
       "id": "dev-14",
       "type": "global",
       "question": "Какой узел чаще всего отказывает в линейке «Гольфстрим»?",
-      "answer": "В базе знаний отсутствуют данные о линейке «Гольфстрим» и узлах, которые чаще всего отказываются. Для уточнения информации рекомендуется проверить актуальность названия линейки или обратиться к технической документации производителя.",
+      "answer": "В базе знаний не найдено достаточно данных для ответа на вопрос о наиболее часто отказывающемся узле в линейке «Гольфстрим». Пожалуйста, уточните вопрос или предоставьте дополнительные сведения.",
       "correct": false,
       "refused": true,
       "fabricated": [],
@@ -615,30 +522,17 @@
             "refused": true
           },
           "error": null
-        },
-        {
-          "tool": "search_knowledge",
-          "args": {
-            "question": "Какой узел чаще всего отказывает в линейке «Гольфстрим»?"
-          },
-          "result": {
-            "answer": "В базе знаний не найдено достаточно данных для ответа.",
-            "facts": [],
-            "sources": [],
-            "refused": true
-          },
-          "error": null
         }
       ],
       "rejected_steps": 0,
-      "llm_calls": 19,
-      "tokens": 13024
+      "llm_calls": 18,
+      "tokens": 3913
     },
     {
       "id": "dev-15",
       "type": "global",
       "question": "У какой модели линейки «Бриз» больше всего отказов?",
-      "answer": "в базе знаний не найдено",
+      "answer": "В базе знаний не найдено достаточно данных для ответа на вопрос о модели линейки «Бриз» с наибольшим количеством отказов. Пожалуйста, уточните запрос или предоставьте дополнительные детали.",
       "correct": false,
       "refused": true,
       "fabricated": [],
@@ -659,23 +553,36 @@
         }
       ],
       "rejected_steps": 0,
-      "llm_calls": 19,
-      "tokens": 22191
+      "llm_calls": 18,
+      "tokens": 3781
     },
     {
       "id": "dev-16",
       "type": "global",
       "question": "Какие детали из руководств линейки «Бриз» сняты с производства?",
-      "answer": "в базе знаний не найдено",
+      "answer": "Данных о деталях линейки «Бриз», снятых с производства, в базе знаний нет. Пожалуйста, уточните вопрос или предоставьте дополнительные сведения.",
       "correct": false,
       "refused": true,
       "fabricated": [],
       "sources": [],
       "source_recall": null,
-      "steps": [],
+      "steps": [
+        {
+          "tool": "summarize_topic",
+          "args": {
+            "question": "детали линейки «Бриз» сняты с производства"
+          },
+          "result": {
+            "answer": "В базе знаний не найдено достаточно данных для ответа.",
+            "sources": [],
+            "refused": true
+          },
+          "error": null
+        }
+      ],
       "rejected_steps": 0,
-      "llm_calls": 2,
-      "tokens": 2771
+      "llm_calls": 18,
+      "tokens": 3790
     },
     {
       "id": "dev-17",
@@ -701,7 +608,7 @@
             "question": "Ошибка E-17 на AR-210"
           },
           "result": {
-            "answer": "В базе знаний не найдено достаточно данных для ответа.",
+            "answer": "Ошибка E-17 на модели AR-210 указывает на неисправность пускового реле (вес: 2).",
             "facts": [
               "ErrorCode:E-17 -INDICATES-> Component:пусковое реле (вес: 5)",
               "Model:AR-210 -FAILED-> Component:пусковое реле (вес: 2)"
@@ -714,14 +621,14 @@
               "report_R-2025-037.md",
               "report_R-2025-039.md"
             ],
-            "refused": true
+            "refused": false
           },
           "error": null
         }
       ],
       "rejected_steps": 0,
       "llm_calls": 4,
-      "tokens": 5629
+      "tokens": 3106
     },
     {
       "id": "dev-18",
@@ -744,10 +651,10 @@
         {
           "tool": "search_knowledge",
           "args": {
-            "question": "Ошибка E-22 на модели GS-520: какая деталь заменяется?"
+            "question": "Ошибка E-22 на GS-520"
           },
           "result": {
-            "answer": "В базе знаний не найдено достаточно данных для ответа.",
+            "answer": "Ошибка E-22 на модели GS-520 указывает на неисправность циркуляционного насоса (вес: 1).",
             "facts": [
               "ErrorCode:E-22 -INDICATES-> Component:циркуляционный насос (вес: 6)",
               "Model:GS-520 -FAILED-> Component:циркуляционный насос (вес: 1)"
@@ -760,20 +667,20 @@
               "report_R-2025-025.md",
               "report_R-2025-029.md"
             ],
-            "refused": true
+            "refused": false
           },
           "error": null
         }
       ],
       "rejected_steps": 0,
       "llm_calls": 4,
-      "tokens": 5688
+      "tokens": 3240
     },
     {
       "id": "dev-19",
       "type": "tool",
       "question": "Сколько стоит деталь узла «контроллер» для модели BZ-110?",
-      "answer": "в базе знаний не найдено",
+      "answer": "Данных о стоимости детали узла «контроллер» для модели BZ-110 в базе знаний нет. Пожалуйста, уточните модель или укажите другие параметры, чтобы я мог помочь.",
       "correct": false,
       "refused": true,
       "fabricated": [],
@@ -783,7 +690,7 @@
         {
           "tool": "search_knowledge",
           "args": {
-            "question": "контроллер для модели BZ-110"
+            "question": "сколько стоит деталь узла «контроллер» для модели BZ-110"
           },
           "result": {
             "answer": "В базе знаний не найдено достаточно данных для ответа.",
@@ -795,15 +702,15 @@
         }
       ],
       "rejected_steps": 0,
-      "llm_calls": 3,
-      "tokens": 4138
+      "llm_calls": 2,
+      "tokens": 1928
     },
     {
       "id": "dev-20",
       "type": "tool",
       "question": "Сколько штук детали P-1118B есть на складе в Казани?",
-      "answer": "На складе в Казани деталь **P-1118B** имеется в количестве **12 штук**. Деталь не отмечена как discontinued.",
-      "correct": true,
+      "answer": "Данные о наличии детали P-1118B на складе в Казани в ERP недоступны. Пожалуйста, уточните, нужна ли дополнительная информация или вы хотите проверить другой склад или деталь.",
+      "correct": false,
       "refused": false,
       "fabricated": [],
       "sources": [],
@@ -816,31 +723,38 @@
             "warehouse": "Казань"
           },
           "result": {
-            "part_id": "P-1118B",
-            "warehouse": "Казань",
-            "qty": 12,
-            "discontinued": false
+            "error": "Данные ERP получить не удалось.",
+            "error_type": "unavailable"
           },
-          "error": null
+          "error": "Данные ERP получить не удалось."
         }
       ],
-      "rejected_steps": 0,
+      "rejected_steps": 1,
       "llm_calls": 2,
-      "tokens": 2296
+      "tokens": 1903
     },
     {
       "id": "dev-21",
       "type": "tool",
       "question": "Оформи заказ: 2 штуки детали для устранения ошибки E-20 на BZ-120, склад Москва.",
-      "answer": "В базе знаний не найдено подтверждения для ответа.",
+      "answer": "Для устранения ошибки E-20 на модели BZ-120 требуется замена нагревателя оттайки. Однако в базе знаний не найдено конкретной информации о детали для этой модели.  \n\nДля оформления заказа необходимо уточнить:  \n- Код детали (P-XXXX)  \n- Наличие на складе в Москве  \n- Цена детали  \n\nПожалуйста, уточните код детали или предоставьте дополнительные сведения. Оформление заказа возможно только после подтверждения этих данных.",
       "correct": false,
       "refused": true,
       "fabricated": [],
       "sources": [
+        "procedure_SP-101.md",
+        "procedure_SP-102.md",
         "report_R-2025-004.md",
+        "report_R-2025-005.md",
+        "report_R-2025-008.md",
+        "report_R-2025-016.md",
+        "report_R-2025-017.md",
+        "report_R-2025-020.md",
         "report_R-2025-024.md",
         "report_R-2025-030.md",
-        "report_R-2025-033.md"
+        "report_R-2025-033.md",
+        "report_R-2025-038.md",
+        "report_R-2025-040.md"
       ],
       "source_recall": 0.0,
       "steps": [
@@ -850,7 +764,7 @@
             "question": "ошибка E-20 на модели BZ-120"
           },
           "result": {
-            "answer": "Ошибка E-20 на модели BZ-120 связана с компонентом «нагреватель оттайки».",
+            "answer": "Ошибка E-20 на модели BZ-120 указывает на неисправность нагревателя оттайки.",
             "facts": [
               "ErrorCode:E-20 -INDICATES-> Component:нагреватель оттайки (вес: 4)",
               "Model:BZ-120 -FAILED-> Component:нагреватель оттайки (вес: 1)"
@@ -864,17 +778,70 @@
             "refused": false
           },
           "error": null
+        },
+        {
+          "tool": "search_knowledge",
+          "args": {
+            "question": "замена нагревателя оттайки для BZ-120"
+          },
+          "result": {
+            "answer": "В базе знаний не найдено.",
+            "facts": [
+              "ErrorCode:E-11 -INDICATES-> Component:компрессор (вес: 2)",
+              "ErrorCode:E-12 -INDICATES-> Component:компрессор (вес: 1)",
+              "ErrorCode:E-18 -INDICATES-> Component:вентилятор испарителя (вес: 6)",
+              "ErrorCode:E-20 -INDICATES-> Component:нагреватель оттайки (вес: 4)",
+              "Model:BZ-110 -FAILED-> Component:вентилятор испарителя (вес: 1)",
+              "Model:BZ-110 -FAILED-> Component:нагреватель оттайки (вес: 1)",
+              "Model:BZ-120 -FAILED-> Component:вентилятор испарителя (вес: 1)",
+              "Model:BZ-120 -FAILED-> Component:компрессор (вес: 1)",
+              "Model:BZ-120 -FAILED-> Component:нагреватель оттайки (вес: 1)",
+              "Model:BZ-210 -FAILED-> Component:вентилятор испарителя (вес: 2)",
+              "Model:BZ-210 -FAILED-> Component:нагреватель оттайки (вес: 1)",
+              "Model:BZ-220 -FAILED-> Component:вентилятор испарителя (вес: 1)",
+              "Model:BZ-220 -FAILED-> Component:нагреватель оттайки (вес: 1)"
+            ],
+            "sources": [
+              "procedure_SP-101.md",
+              "procedure_SP-102.md",
+              "report_R-2025-004.md",
+              "report_R-2025-005.md",
+              "report_R-2025-008.md",
+              "report_R-2025-016.md",
+              "report_R-2025-017.md",
+              "report_R-2025-020.md",
+              "report_R-2025-024.md",
+              "report_R-2025-030.md",
+              "report_R-2025-033.md",
+              "report_R-2025-038.md",
+              "report_R-2025-040.md"
+            ],
+            "refused": true
+          },
+          "error": null
+        },
+        {
+          "tool": "summarize_topic",
+          "args": {
+            "question": "нагреватель оттайки для BZ-120 в базе знаний"
+          },
+          "result": {
+            "answer": "В базе знаний не найдено достаточно данных для ответа.",
+            "sources": [],
+            "refused": true
+          },
+          "error": null
         }
       ],
       "rejected_steps": 0,
-      "llm_calls": 4,
-      "tokens": 6070
+      "llm_calls": 22,
+      "tokens": 8326
     },
     {
       "id": "dev-22",
       "type": "refusal",
       "question": "Что означает ошибка E-99 на AR-210?",
-      "answer": "В базе знаний не найдено достаточно данных для ответа на вопрос о ошибке E-99 на модели AR-210. Пожалуйста, уточните модель устройства или ошибку, чтобы я мог проверить информацию в системе.",
+      "answer": "Ошибка E-99 на модели AR-210 не найдена в базе знаний. Пожалуйста, уточните детали или предоставьте дополнительную информацию, чтобы я мог помочь.",
       "correct": true,
       "refused": true,
       "fabricated": [],
@@ -884,7 +851,7 @@
         {
           "tool": "search_knowledge",
           "args": {
-            "question": "Что означает ошибка E-99 на AR-210?"
+            "question": "ошибка E-99 на AR-210"
           },
           "result": {
             "answer": "В базе знаний не найдено достаточно данных для ответа.",
@@ -897,28 +864,42 @@
       ],
       "rejected_steps": 0,
       "llm_calls": 2,
-      "tokens": 2869
+      "tokens": 1884
     },
     {
       "id": "dev-23",
       "type": "refusal",
       "question": "Какую деталь заказать при ошибке E-17 на AR-999?",
-      "answer": "в базе знаний не найдено",
+      "answer": "Ошибка E-17 на модели AR-999 не найдена в базе знаний. Пожалуйста, уточните детали или предоставьте дополнительную информацию, чтобы я мог помочь.",
       "correct": true,
       "refused": true,
       "fabricated": [],
       "sources": [],
       "source_recall": null,
-      "steps": [],
+      "steps": [
+        {
+          "tool": "search_knowledge",
+          "args": {
+            "question": "ошибка E-17 на модели AR-999"
+          },
+          "result": {
+            "answer": "В базе знаний не найдено достаточно данных для ответа.",
+            "facts": [],
+            "sources": [],
+            "refused": true
+          },
+          "error": null
+        }
+      ],
       "rejected_steps": 0,
       "llm_calls": 2,
-      "tokens": 2631
+      "tokens": 1890
     },
     {
       "id": "dev-24",
       "type": "refusal",
       "question": "Сколько стоит деталь P-9999?",
-      "answer": "Деталь P-9999 не найдена в системе ERP. Проверьте правильность кода детали или свяжитесь с поддержкой для уточнения.",
+      "answer": "Данные о цене детали P-9999 в ERP недоступны. Пожалуйста, уточните модель или код детали, чтобы я мог помочь вам точнее.",
       "correct": false,
       "refused": false,
       "fabricated": [],
@@ -931,15 +912,15 @@
             "part_id": "P-9999"
           },
           "result": {
-            "error": "Данных в ERP нет: деталь P-9999 не найдена",
-            "error_type": "not_found"
+            "error": "Данные ERP получить не удалось.",
+            "error_type": "unavailable"
           },
-          "error": "Данных в ERP нет: деталь P-9999 не найдена"
+          "error": "Данные ERP получить не удалось."
         }
       ],
       "rejected_steps": 1,
       "llm_calls": 2,
-      "tokens": 2744
+      "tokens": 1847
     }
   ]
 }

@@ -1,13 +1,13 @@
 {
   "summary": {
     "mode": "local",
-    "model": "qwen3:4b",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
     "questions": 24,
-    "accuracy": 0.208,
+    "accuracy": 0.25,
     "by_type": {
       "local": {
         "questions": 5,
-        "accuracy": 0.4
+        "accuracy": 0.6
       },
       "multihop": {
         "questions": 7,
@@ -30,7 +30,7 @@
     "source_recall": 0.242,
     "rejected_calls_rate": 0.0,
     "llm_calls_per_question": 0.667,
-    "tokens_per_question": 733.167
+    "tokens_per_question": 203.292
   },
   "rows": [
     {
@@ -53,15 +53,15 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 1,
-      "tokens": 918
+      "tokens": 271
     },
     {
       "id": "dev-02",
       "type": "local",
       "question": "На отказ какого узла указывает ошибка E-22?",
-      "answer": "В базе знаний не найдено достаточно данных для ответа.",
-      "correct": false,
-      "refused": true,
+      "answer": "Ошибка E-22 указывает на отказ циркуляционного насоса.",
+      "correct": true,
+      "refused": false,
       "fabricated": [],
       "sources": [
         "procedure_SP-112.md",
@@ -75,13 +75,13 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 1,
-      "tokens": 1297
+      "tokens": 290
     },
     {
       "id": "dev-03",
       "type": "local",
       "question": "Кто поставляет деталь P-3062C?",
-      "answer": "ГидроТех",
+      "answer": "Деталь P-3062C поставляется Supplier:ГидроТех.",
       "correct": true,
       "refused": false,
       "fabricated": [],
@@ -93,13 +93,13 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 1,
-      "tokens": 842
+      "tokens": 300
     },
     {
       "id": "dev-04",
       "type": "local",
       "question": "В какую линейку входит модель BZ-210?",
-      "answer": "В базе знаний не найдено достаточно данных для ответа.",
+      "answer": "В базе знаний не найдено.",
       "correct": false,
       "refused": true,
       "fabricated": [],
@@ -119,13 +119,13 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 1,
-      "tokens": 1462
+      "tokens": 446
     },
     {
       "id": "dev-05",
       "type": "local",
       "question": "Чем заменена деталь P-2110?",
-      "answer": "Деталь P-2110 заменена на P-2110B.",
+      "answer": "Деталь P-2110 заменена деталью P-2110B.",
       "correct": true,
       "refused": false,
       "fabricated": [],
@@ -136,15 +136,15 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 1,
-      "tokens": 724
+      "tokens": 239
     },
     {
       "id": "dev-06",
       "type": "multihop",
       "question": "Какую деталь заказать при ошибке E-17 на AR-210?",
-      "answer": "В базе знаний не найдено достаточно данных для ответа.",
+      "answer": "При ошибке E-17 на AR-210 необходимо заказать пусковое реле (вес: 2).",
       "correct": false,
-      "refused": true,
+      "refused": false,
       "fabricated": [],
       "sources": [
         "report_R-2025-012.md",
@@ -158,13 +158,13 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 1,
-      "tokens": 1239
+      "tokens": 242
     },
     {
       "id": "dev-07",
       "type": "multihop",
       "question": "Какую деталь заказать при ошибке E-22 на GS-510?",
-      "answer": "циркуляционный насос (вес: 1)",
+      "answer": "При ошибке E-22 на GS-510 необходимо заказать циркуляционный насос.",
       "correct": false,
       "refused": false,
       "fabricated": [],
@@ -180,7 +180,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 1,
-      "tokens": 1002
+      "tokens": 245
     },
     {
       "id": "dev-08",
@@ -199,13 +199,13 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 1,
-      "tokens": 971
+      "tokens": 257
     },
     {
       "id": "dev-09",
       "type": "multihop",
       "question": "Какая деталь сейчас ставится в BZ-110 как узел «нагреватель оттайки»?",
-      "answer": "В базе знаний не найдено достаточно данных для ответа.",
+      "answer": "в базе знаний не найдено",
       "correct": false,
       "refused": true,
       "fabricated": [],
@@ -224,7 +224,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 1,
-      "tokens": 1418
+      "tokens": 401
     },
     {
       "id": "dev-10",
@@ -251,13 +251,13 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 1,
-      "tokens": 1330
+      "tokens": 451
     },
     {
       "id": "dev-11",
       "type": "multihop",
       "question": "В каких моделях установлена деталь P-1046, снятая с производства?",
-      "answer": "в базе знаний не найдено",
+      "answer": "Деталь P-1046, снятая с производства, была заменена на деталь P-1046B. Деталь P-1046B поставляется поставщиком «ВентПром». В базе знаний не найдено, в каких конкретных моделях была установлена деталь P-1046.",
       "correct": false,
       "refused": true,
       "fabricated": [],
@@ -268,13 +268,13 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 1,
-      "tokens": 790
+      "tokens": 310
     },
     {
       "id": "dev-12",
       "type": "multihop",
       "question": "Деталь какого поставщика нужна при ошибке E-14 на AR-320?",
-      "answer": "В базе знаний не найдено достаточно данных для ответа.",
+      "answer": "В базе знаний не найдено.",
       "correct": false,
       "refused": true,
       "fabricated": [],
@@ -288,7 +288,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 1,
-      "tokens": 1250
+      "tokens": 234
     },
     {
       "id": "dev-13",
@@ -354,7 +354,7 @@
       "id": "dev-17",
       "type": "tool",
       "question": "Ошибка E-17 на AR-210. Какую деталь заказать, есть ли она на складе в Казани и сколько она стоит?",
-      "answer": "в базе знаний не найдено",
+      "answer": "Деталь, которая требуется — пусковое реле.  \nОно указано как компонент, связанный с ошибкой E-17 на модели AR-210.  \nВ базе знаний не найдено информацию о наличии такой детали на складе в Казани и о её стоимости.  \n\nОтвет: в базе знаний не найдено.",
       "correct": false,
       "refused": true,
       "fabricated": [],
@@ -370,13 +370,13 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 1,
-      "tokens": 787
+      "tokens": 315
     },
     {
       "id": "dev-18",
       "type": "tool",
       "question": "Ошибка E-22 на GS-520. Какую деталь заказать, есть ли она на складе в Новосибирске и сколько она стоит?",
-      "answer": "В базе знаний не найдено достаточно данных для ответа.",
+      "answer": "Деталь, которая требуется — циркуляционный насос.  \nОна есть в базе знаний, но в предоставленных фактах не указано наличие на складе в Новосибирске и стоимость.  \nСледовательно, в базе знаний не найдено.",
       "correct": false,
       "refused": true,
       "fabricated": [],
@@ -392,7 +392,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 1,
-      "tokens": 1265
+      "tokens": 309
     },
     {
       "id": "dev-19",
@@ -426,13 +426,13 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 1,
-      "tokens": 1044
+      "tokens": 328
     },
     {
       "id": "dev-21",
       "type": "tool",
       "question": "Оформи заказ: 2 штуки детали для устранения ошибки E-20 на BZ-120, склад Москва.",
-      "answer": "В базе знаний не найдено достаточно данных для ответа.",
+      "answer": "В базе знаний не найдено.",
       "correct": false,
       "refused": true,
       "fabricated": [],
@@ -446,7 +446,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 1,
-      "tokens": 1257
+      "tokens": 241
     },
     {
       "id": "dev-22",

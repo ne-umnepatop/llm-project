@@ -1,9 +1,9 @@
 {
   "summary": {
     "mode": "global",
-    "model": "qwen3:4b",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
     "questions": 24,
-    "accuracy": 0.125,
+    "accuracy": 0.167,
     "by_type": {
       "local": {
         "questions": 5,
@@ -11,7 +11,7 @@
       },
       "multihop": {
         "questions": 7,
-        "accuracy": 0.0
+        "accuracy": 0.143
       },
       "global": {
         "questions": 4,
@@ -27,10 +27,10 @@
       }
     },
     "fabricated_rate": 0.0,
-    "source_recall": 0.0,
+    "source_recall": 0.031,
     "rejected_calls_rate": 0.0,
-    "llm_calls_per_question": 16.0,
-    "tokens_per_question": 7483.875
+    "llm_calls_per_question": 16.042,
+    "tokens_per_question": 2005.875
   },
   "rows": [
     {
@@ -46,7 +46,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 4920
+      "tokens": 1910
     },
     {
       "id": "dev-02",
@@ -61,7 +61,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 4775
+      "tokens": 1938
     },
     {
       "id": "dev-03",
@@ -76,7 +76,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 5065
+      "tokens": 1846
     },
     {
       "id": "dev-04",
@@ -91,7 +91,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 13329
+      "tokens": 1878
     },
     {
       "id": "dev-05",
@@ -106,22 +106,24 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 5819
+      "tokens": 1843
     },
     {
       "id": "dev-06",
       "type": "multihop",
       "question": "Какую деталь заказать при ошибке E-17 на AR-210?",
-      "answer": "В базе знаний не найдено достаточно данных для ответа.",
-      "correct": false,
-      "refused": true,
+      "answer": "При ошибке E-17 на AR-210 следует заказать деталь P-1042B.",
+      "correct": true,
+      "refused": false,
       "fabricated": [],
-      "sources": [],
-      "source_recall": 0.0,
+      "sources": [
+        "bulletin_SB-2025-03.md"
+      ],
+      "source_recall": 0.5,
       "steps": [],
       "rejected_steps": 0,
-      "llm_calls": 16,
-      "tokens": 4666
+      "llm_calls": 17,
+      "tokens": 2098
     },
     {
       "id": "dev-07",
@@ -136,7 +138,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 5425
+      "tokens": 1930
     },
     {
       "id": "dev-08",
@@ -151,7 +153,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 6394
+      "tokens": 2043
     },
     {
       "id": "dev-09",
@@ -166,7 +168,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 5755
+      "tokens": 2074
     },
     {
       "id": "dev-10",
@@ -181,7 +183,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 9086
+      "tokens": 2042
     },
     {
       "id": "dev-11",
@@ -196,7 +198,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 5557
+      "tokens": 1994
     },
     {
       "id": "dev-12",
@@ -211,7 +213,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 5432
+      "tokens": 2010
     },
     {
       "id": "dev-13",
@@ -226,7 +228,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 8120
+      "tokens": 1977
     },
     {
       "id": "dev-14",
@@ -241,7 +243,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 8880
+      "tokens": 1994
     },
     {
       "id": "dev-15",
@@ -256,7 +258,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 18118
+      "tokens": 1882
     },
     {
       "id": "dev-16",
@@ -271,7 +273,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 7613
+      "tokens": 1962
     },
     {
       "id": "dev-17",
@@ -286,7 +288,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 9708
+      "tokens": 2365
     },
     {
       "id": "dev-18",
@@ -301,7 +303,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 13512
+      "tokens": 2439
     },
     {
       "id": "dev-19",
@@ -316,7 +318,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 6218
+      "tokens": 2010
     },
     {
       "id": "dev-20",
@@ -331,7 +333,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 6882
+      "tokens": 2105
     },
     {
       "id": "dev-21",
@@ -346,7 +348,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 8414
+      "tokens": 2158
     },
     {
       "id": "dev-22",
@@ -361,7 +363,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 5787
+      "tokens": 1899
     },
     {
       "id": "dev-23",
@@ -376,7 +378,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 4705
+      "tokens": 1930
     },
     {
       "id": "dev-24",
@@ -391,7 +393,7 @@
       "steps": [],
       "rejected_steps": 0,
       "llm_calls": 16,
-      "tokens": 5433
+      "tokens": 1814
     }
   ]
 }
